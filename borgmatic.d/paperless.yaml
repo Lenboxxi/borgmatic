@@ -1,0 +1,18 @@
+<<: !include /home/marcel/.config/borgmatic/common.yaml
+
+constants:
+    app: Paperless
+
+source_directories:
+    - /home/marcel/paperless/export
+
+archive_name_format: "paperless-{now:%Y-%m-%d_%H-%M}"
+match_archives: "sh:paperless-*"
+
+commands:
+    - before: action
+      when:
+          - create
+      run:
+          - docker exec paperless-webserver-1 document_exporter ../export
+          - test -n "$(ls -A /home/marcel/paperless/export)"

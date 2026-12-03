@@ -1,0 +1,12 @@
+<<: !include /home/marcel/.config/borgmatic/common.yaml
+
+constants:
+    app: Jellyfin
+
+source_directories:
+    - /mnt/samsungssd/Jellyfin
+
+compression: auto,zstd
+
+archive_name_format: "jellyfin-{now:%Y-%m-%d_%H-%M}"
+match_archives: "sh:jellyfin-*"

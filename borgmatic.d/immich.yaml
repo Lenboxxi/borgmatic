@@ -1,0 +1,21 @@
+<<: !include /home/marcel/.config/borgmatic/common.yaml
+
+constants:
+    app: Immich
+
+source_directories:
+    - /home/marcel/immich/library
+
+exclude_patterns:
+    - /home/marcel/immich/library/thumbs
+    - /home/marcel/immich/library/encoded-video
+
+archive_name_format: "immich-{now:%Y-%m-%d_%H-%M}"
+match_archives: "sh:immich-*"
+
+commands:
+    - before: action
+      when:
+          - create
+      run:
+          - test -n "$(find /home/marcel/immich/library/backups -name '*.sql.gz' -mtime -2)"

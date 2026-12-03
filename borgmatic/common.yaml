@@ -1,0 +1,35 @@
+repositories:
+    - path: 'ssh://<STORAGEBOX_USER>@<STORAGEBOX_USER>.your-storagebox.de:23/./homeserver-borg'
+      label: storagebox
+
+encryption_passcommand: cat /home/marcel/.config/borgmatic/passphrase
+
+ssh_command: ssh -i /home/marcel/.ssh/storagebox
+
+compression: zstd
+checkpoint_interval: 1800
+
+keep_daily: 5
+keep_weekly: 4
+keep_monthly: 6
+
+checks:
+  - name: repository
+    frequency: 2 weeks
+  - name: archives
+    frequency: 1 month
+
+apprise:
+    services:
+        - url: "{credential file /home/marcel/.config/borgmatic/discord_url}"
+          label: discord
+    states:
+        - finish
+        - fail
+    finish:
+        title: "✅ {app} Backup erfolgreich"
+        body: Heimserver Backup (Borg)
+    fail:
+        title: "❌ {app} Backup fehlgeschlagen"
+        body: Heimserver Backup (Borg)
+    send_logs: false
